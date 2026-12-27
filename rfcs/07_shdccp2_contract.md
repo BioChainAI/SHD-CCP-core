@@ -890,19 +890,21 @@ was derived from a time is given there as informative.
 
 ## 14. Identifiers that cannot be read as one another (non-normative)
 
-Three 64-bit words in use are all called SHD-CCP. They share a width and nothing else, and none can be decoded as
-another:
+Several 64-bit words in use are all called SHD-CCP. They share a width, and since decision D1 (2026-12-12) the place of
+the Form ID, but not a layout, so none can be decoded as another:
 
 | Identifier | Where | Form (bits) | What the top byte means |
 | :--- | :--- | :--- | :--- |
 | `shdccp/2` crystal packet | this RFC; Owl, BioChain-AI, Ebayednoob | 63..60 (always 9) | form, parity, spin |
-| RFC 01 draft tile | SHD-CCP `geometric-engine-spec/rfcs/01_einstein_tile_64bit.md:22-26` ("layout NOT frozen") | 39..36 | South Halo |
-| `SHDCCP-EINSTEIN-1` | SHD-CCP-core `spec/shdccp_einstein_v1.json:9-18`; PolyShard-Agent and Polycentric-Orchestrator use it as an envelope `protocol_id` | 43..40 | South Halo: cycle step, wheel unit, structure |
+| RFC 01 draft tile | SHD-CCP `geometric-engine-spec/rfcs/01_einstein_tile_64bit.md` ("layout NOT frozen") | 63..60 since spec 0.2.0; 39..36 before | form, high half of the South Halo |
+| `SHDCCP-EINSTEIN-2` | SHD-CCP-core `spec/shdccp_einstein_v2.json`; PolyShard-Agent and Polycentric-Orchestrator use it as an envelope `protocol_id` | 63..60 | form, cycle step, top bit of wheel unit; the South Halo is 59..52 |
+| `SHDCCP-EINSTEIN-1` (superseded, carrier kind `EINSTEIN1_TILES`) | SHD-CCP-core `spec/shdccp_einstein_v1.json` | 43..40 | South Halo: cycle step, wheel unit, structure |
 
 The `SHDCCP-EINSTEIN-1` layout copies the Fifteen Lemmas monograph §6.1, Table 4, field for field (Geometric-Labs
 RP-0020, extracted text lines 1673-1696 at `3e63eab`; source PDF SHA-256
 `df9e4096a67ca198db4673b594e7b7d00eca5fac5a2a2d4451e77c051ba42968`). RFC 01 put the Form ID on the monograph's
-stream-slot nibble (36..39). The survey of 2026-11-07 (D18) found:
+stream-slot nibble (36..39). Decision D1 moved the Form ID of both tiles to 63..60 and kept every other field's width and
+order. The survey of 2026-11-07 (D18), made before that move, found:
 
 - The golden packet `9841D88D8B003CEA` is Form 9 with payload16 = 60 as `shdccp/2`, Form 8 under RFC 01, and under
   `SHDCCP-EINSTEIN-1` Form 8 with gate 65, stream slot 8, scale 13, step index 13, structure 0, wheel unit 6 and cycle
