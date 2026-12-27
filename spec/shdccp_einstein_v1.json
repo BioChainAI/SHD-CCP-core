@@ -1,7 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "spec_id": "SHDCCP-EINSTEIN-1",
-  "status": "proposed-reference-encoding",
+  "status": "superseded",
+  "superseded_by": "SHDCCP-EINSTEIN-2",
+  "carrier_kind": {"id": 8, "name": "EINSTEIN1_TILES", "registry": "BioChainAI/SHD-CCP SHD-CCP_Kernel_Ontology/00_Ontology_Core/carrier_kinds.json"},
+  "read_only": "Existing tiles stay readable under this layout when their stream declares EINSTEIN1_TILES. New tiles use SHDCCP-EINSTEIN-2.",
   "source": "Fifteen Lemmas section 6.1 pp.24-26; Fokker-Planck Prime Sieve Release section 8.1",
   "wire_word_bytes": 8,
   "wire_byte_order": "big-endian",

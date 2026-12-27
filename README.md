@@ -6,6 +6,27 @@ Integration: contracts are defined by the shared `biochain-shdccp-core` releases
 
 Reference command from workspace root: `python -m unittest discover -s ../../tests; make -C ../.. codec`
 
+## Tile layout
+
+New tiles use `SHDCCP-EINSTEIN-2` ([`spec/shdccp_einstein_v2.json`](spec/shdccp_einstein_v2.json)). The Form ID sits at
+bits 60–63, as decided in [SHD-CCP D1](https://github.com/BioChainAI/SHD-CCP/tree/main/decisions/D1-form-id-position).
+
+| Bits | Field | Bits | Field |
+| :--- | :--- | :--- | :--- |
+| 60–63 | `form_id` | 44–51 | `gate` |
+| 57–59 | `cycle_step` | 40–43 | `step_index` |
+| 54–56 | `wheel_unit` | 36–39 | `stream_slot` |
+| 52–53 | `structure` | 32–35 | `scale` |
+| | | 0–31 | `core` |
+
+`SHDCCP-EINSTEIN-1` had the Form ID at bits 40–43. It is now the carrier kind `EINSTEIN1_TILES`: old tiles are read with
+`unpack_v1` and converted, without loss, with `upgrade`. In hex, the sixth digit moves to the front:
+`69a5412304112233` becomes `169a542304112233`. The bits cannot say which layout wrote them, so a stream must declare its
+kind.
+
+Check the codecs with `python3 -B tools/check_tiles.py` (Python and the C, Rust and TypeScript bindings whose compilers are
+installed).
+
 ## RFC 07: the shdccp/2 biochain contract
 
 - [`rfcs/07_shdccp2_contract.md`](rfcs/07_shdccp2_contract.md) specifies the `shdccp/2` biochain stream and record that
