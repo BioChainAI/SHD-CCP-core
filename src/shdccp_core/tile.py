@@ -2,8 +2,9 @@
 Not an authentication system and not full Form-specific validation.
 
 SHDCCP-EINSTEIN-2 (spec/shdccp_einstein_v2.json) puts the Form ID at bits 60-63, as decided in
-BioChainAI/SHD-CCP decisions/D1-form-id-position. SHDCCP-EINSTEIN-1, with the Form ID at bits
-40-43, is the carrier kind EINSTEIN1_TILES: read old tiles with unpack_v1, or convert them with
+BioChainAI/SHD-CCP decisions/D1-form-id-position. It is layout 1 of the twelve in
+SHD-CCP's default_layouts.json. SHDCCP-EINSTEIN-1, with the Form ID at bits 40-43, is the legacy
+layout, kept for reference and never written: its carrier kind is EINSTEIN1_TILES. Read old tiles with unpack_v1, or convert them with
 upgrade. The bits alone cannot tell the two layouts apart, so the stream must declare its kind.
 """
 SPEC_ID = "SHDCCP-EINSTEIN-2"

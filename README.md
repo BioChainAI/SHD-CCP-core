@@ -8,8 +8,9 @@ Reference command from workspace root: `python -m unittest discover -s ../../tes
 
 ## Tile layout
 
-New tiles use `SHDCCP-EINSTEIN-2` ([`spec/shdccp_einstein_v2.json`](spec/shdccp_einstein_v2.json)). The Form ID sits at
-bits 60–63, as decided in [SHD-CCP D1](https://github.com/BioChainAI/SHD-CCP/tree/main/decisions/D1-form-id-position).
+Tiles use `SHDCCP-EINSTEIN-2` ([`spec/shdccp_einstein_v2.json`](spec/shdccp_einstein_v2.json)), layout 1 of the
+[twelve default kernel layouts](https://github.com/BioChainAI/SHD-CCP/blob/main/SHD-CCP_Kernel_Ontology/00_Ontology_Core/default_layouts.md).
+The Form ID sits at bits 60–63, as decided in [SHD-CCP D1](https://github.com/BioChainAI/SHD-CCP/tree/main/decisions/D1-form-id-position).
 
 | Bits | Field | Bits | Field |
 | :--- | :--- | :--- | :--- |
@@ -19,8 +20,9 @@ bits 60–63, as decided in [SHD-CCP D1](https://github.com/BioChainAI/SHD-CCP/t
 | 52–53 | `structure` | 32–35 | `scale` |
 | | | 0–31 | `core` |
 
-`SHDCCP-EINSTEIN-1` had the Form ID at bits 40–43. It is now the carrier kind `EINSTEIN1_TILES`: old tiles are read with
-`unpack_v1` and converted, without loss, with `upgrade`. In hex, the sixth digit moves to the front:
+`SHDCCP-EINSTEIN-1`, with the Form ID at bits 40–43, is the **legacy layout**, number 13 in that list. It is kept for
+reference only and no new tile uses it. An old tile travels as the carrier kind `EINSTEIN1_TILES`, is read with `unpack_v1`
+and is converted, without loss, with `upgrade`. In hex, the sixth digit moves to the front:
 `69a5412304112233` becomes `169a542304112233`. The bits cannot say which layout wrote them, so a stream must declare its
 kind.
 

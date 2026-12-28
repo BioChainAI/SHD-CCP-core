@@ -891,14 +891,16 @@ was derived from a time is given there as informative.
 ## 14. Identifiers that cannot be read as one another (non-normative)
 
 Several 64-bit words in use are all called SHD-CCP. They share a width, and since decision D1 (2026-12-12) the place of
-the Form ID, but not a layout, so none can be decoded as another:
+the Form ID, but not a layout, so none can be decoded as another. The first three are layouts 2, 8 and 1 of SHD-CCP's
+[twelve default kernel layouts](https://github.com/BioChainAI/SHD-CCP/blob/main/SHD-CCP_Kernel_Ontology/00_Ontology_Core/default_layouts.md);
+the last is the legacy layout, kept for reference only:
 
 | Identifier | Where | Form (bits) | What the top byte means |
 | :--- | :--- | :--- | :--- |
 | `shdccp/2` crystal packet | this RFC; Owl, BioChain-AI, Ebayednoob | 63..60 (always 9) | form, parity, spin |
 | RFC 01 draft tile | SHD-CCP `geometric-engine-spec/rfcs/01_einstein_tile_64bit.md` ("layout NOT frozen") | 63..60 since spec 0.2.0; 39..36 before | form, high half of the South Halo |
 | `SHDCCP-EINSTEIN-2` | SHD-CCP-core `spec/shdccp_einstein_v2.json`; PolyShard-Agent and Polycentric-Orchestrator use it as an envelope `protocol_id` | 63..60 | form, cycle step, top bit of wheel unit; the South Halo is 59..52 |
-| `SHDCCP-EINSTEIN-1` (superseded, carrier kind `EINSTEIN1_TILES`) | SHD-CCP-core `spec/shdccp_einstein_v1.json` | 43..40 | South Halo: cycle step, wheel unit, structure |
+| `SHDCCP-EINSTEIN-1` (legacy, carrier kind `EINSTEIN1_TILES`) | SHD-CCP-core `spec/shdccp_einstein_v1.json` | 43..40 | South Halo: cycle step, wheel unit, structure |
 
 The `SHDCCP-EINSTEIN-1` layout copies the Fifteen Lemmas monograph §6.1, Table 4, field for field (Geometric-Labs
 RP-0020, extracted text lines 1673-1696 at `3e63eab`; source PDF SHA-256
